@@ -1,0 +1,1394 @@
+{
+ "sets": {
+  "platform": "X1, M2 and O1",
+  "classic": "F, P and M1 series",
+  "x1": "X1",
+  "m2": "M2",
+  "o1": "O1",
+  "f2uv": "F2 Ultra UV",
+  "p2s": "P2S",
+  "m1u": "M1 Ultra",
+  "dt": "Apparel Printer",
+  "guess": "a guess, not listed anywhere",
+  "js001pl": "X1 (from the machine's own plugin)",
+  "js002pl": "M2 (from the machine's own plugin)",
+  "dt002pl": "O1 Omni Printer (from the machine's own plugin)",
+  "gs009pl": "F2 Ultra UV (from the machine's own plugin)",
+  "hj003pl": "MetalFab (from the machine's own plugin)",
+  "mf1pl": "F1 (from the machine's own plugin)",
+  "zh009pl": "M1 Ultra (from the machine's own plugin)",
+  "zy013pl": "P2S (from the machine's own plugin)",
+  "zy015pl": "P3 (from the machine's own plugin)"
+ },
+ "machines": [
+  {
+   "name": "X1",
+   "codes": [
+    "JS001",
+    "X1"
+   ],
+   "sets": [
+    "platform",
+    "x1",
+    "js001pl"
+   ]
+  },
+  {
+   "name": "M2",
+   "codes": [
+    "JS002",
+    "M2"
+   ],
+   "sets": [
+    "platform",
+    "m2",
+    "js002pl"
+   ]
+  },
+  {
+   "name": "O1 Omni Printer",
+   "codes": [
+    "DT002",
+    "OmniPrinterO1"
+   ],
+   "sets": [
+    "platform",
+    "o1",
+    "dt002pl"
+   ]
+  },
+  {
+   "name": "F2 Ultra UV",
+   "codes": [
+    "GS009",
+    "F2UltraUV"
+   ],
+   "sets": [
+    "classic",
+    "f2uv",
+    "gs009pl"
+   ],
+   "firmware": "40.130.024.00.ht6"
+  },
+  {
+   "name": "F2 Ultra Single",
+   "codes": [
+    "GS007",
+    "F2UltraSingle"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "F2 Ultra",
+   "codes": [
+    "GS004",
+    "F2Ultra"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "F2",
+   "codes": [
+    "GS006",
+    "F2"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "F1 Ultra V2",
+   "codes": [
+    "GS003",
+    "F1UltraV2"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "F1 Lite",
+   "codes": [
+    "GS005",
+    "F1Lite"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "F1 Ultra",
+   "codes": [
+    "F1Ultra"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "F1",
+   "codes": [
+    "GS002",
+    "F1"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "Retail Marker",
+   "codes": [
+    "GS008",
+    "RetailMarker"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "M1 Ultra",
+   "codes": [
+    "M1Ultra"
+   ],
+   "sets": [
+    "classic",
+    "m1u"
+   ]
+  },
+  {
+   "name": "M1",
+   "codes": [
+    "M1"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "P2S",
+   "codes": [
+    "P2S"
+   ],
+   "sets": [
+    "classic",
+    "p2s"
+   ]
+  },
+  {
+   "name": "P2",
+   "codes": [
+    "P2"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "P3",
+   "codes": [
+    "P3"
+   ],
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "name": "MetalFab",
+   "codes": [
+    "HJ003",
+    "MetalFab"
+   ],
+   "sets": [
+    "classic",
+    "hj003pl"
+   ]
+  },
+  {
+   "name": "Apparel Printer Plus",
+   "codes": [
+    "DT003",
+    "ApparelPrinterPlus"
+   ],
+   "sets": [
+    "classic",
+    "dt"
+   ]
+  },
+  {
+   "name": "Apparel Printer",
+   "codes": [
+    "DT001",
+    "ApparelPrinter"
+   ],
+   "sets": [
+    "classic",
+    "dt"
+   ]
+  },
+  {
+   "name": "F1",
+   "codes": [
+    "MF1"
+   ],
+   "sets": [
+    "platform",
+    "mf1pl"
+   ]
+  },
+  {
+   "name": "M1 Ultra",
+   "codes": [
+    "ZH009"
+   ],
+   "sets": [
+    "platform",
+    "zh009pl"
+   ]
+  },
+  {
+   "name": "P2S",
+   "codes": [
+    "ZY013"
+   ],
+   "sets": [
+    "platform",
+    "zy013pl"
+   ]
+  },
+  {
+   "name": "P3",
+   "codes": [
+    "ZY015"
+   ],
+   "sets": [
+    "platform",
+    "zy015pl"
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "group": "Machine",
+   "label": "Model, serial and firmware",
+   "path": "/v1/platform/device/machine-info",
+   "sets": [
+    "platform"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Settings",
+   "path": "/v1/platform/device/config",
+   "sets": [
+    "platform"
+   ],
+   "data": {
+    "kv": [
+     "smokeFanTimeout",
+     "smokeFanSpeed",
+     "beepEnable",
+     "distCircleU",
+     "feederRadius",
+     "automationId",
+     "dirtyCheckEnable",
+     "dirtyCheckTime",
+     "mdMode",
+     "automationEnable",
+     "flameSensitivity",
+     "hostCustomData",
+     "focusDetectControlEnable",
+     "feederYScan",
+     "curGalvoLensType",
+     "fillLightBrightness",
+     "airPurifierSpeed",
+     "fillLightAutoOffTime",
+     "offlinePrintEnable"
+    ]
+   }
+  },
+  {
+   "group": "Machine",
+   "label": "Wi-Fi connection",
+   "path": "/v1/platform/wifi/connected-info",
+   "sets": [
+    "platform"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Accessories",
+   "path": "/v1/platform/accessories/list",
+   "sets": [
+    "platform",
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Cameras",
+   "path": "/v1/platform/camera/list",
+   "sets": [
+    "platform",
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Camera calibration",
+   "path": "/v1/platform/camera/calibration/params",
+   "sets": [
+    "m2",
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Feature list",
+   "path": "/v1/platform/device/capabilities",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Active alarms",
+   "path": "/v1/platform/device/alarm",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Machine clock",
+   "path": "/v1/platform/device/timestamp",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Job totals",
+   "path": "/v1/project/process/statistics",
+   "sets": [
+    "x1",
+    "m2"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Running status",
+   "path": "/v1/project/running/status",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Alarm history",
+   "path": "/v1/project/alarm/records",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Time since power on",
+   "path": "/v1/project/device/power-on-duration",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Automation status",
+   "path": "/v1/project/automation/status",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Object mode",
+   "path": "/v1/project/process/object-mode",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Paired accessories",
+   "path": "/v1/project/accessory/list",
+   "sets": [
+    "m2",
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Accessory link",
+   "path": "/v1/project/accessory/link_status",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Head position",
+   "path": "/v1/project/device/coordinate",
+   "sets": [
+    "platform"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Lid",
+   "path": "/v1/project/peripheral/lid-status",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Lid",
+   "path": "/v1/project/peripheral/lid",
+   "sets": [
+    "m2",
+    "js001pl"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Pallet",
+   "path": "/v1/project/peripheral/pallet",
+   "sets": [
+    "m2",
+    "js001pl"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Safety key",
+   "path": "/v1/project/peripheral/usbkey",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Lights",
+   "path": "/v1/project/peripheral/fill-light",
+   "sets": [
+    "x1",
+    "m2"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Conveyor feeder",
+   "path": "/v1/project/feeder/info",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Feeder sensors",
+   "path": "/v1/project/peripheral/feeder-status",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Feeder lift detection",
+   "path": "/v1/project/peripheral/feeder-lift-detect",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Diode laser fitted",
+   "path": "/v1/project/peripheral/galvo-exist",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Galvo cover",
+   "path": "/v1/project/peripheral/galvo-cover",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Laser backpack",
+   "path": "/v1/project/peripheral/laserbag-info",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "UV module warm-up",
+   "path": "/v1/project/peripheral/uv-heated-status",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Laser head",
+   "path": "/v1/project/laser-head/info",
+   "sets": [
+    "m2",
+    "js001pl"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Laser head temperature",
+   "path": "/v1/project/laser-head/get-temp",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Temperatures",
+   "path": "/v1/project/ntc/temperature",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Vibration calibration",
+   "path": "/v1/project/vibration/result",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Inkjet module fitted",
+   "path": "/v1/project/printhead/printhead-status",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink levels",
+   "path": "/v1/project/inkjet/ink-volume",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink cartridge fitted",
+   "path": "/v1/project/inkjet/ink-status",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Inkjet module and ink cartridge serials",
+   "path": "/v1/project/inkjet/info",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Print head cap",
+   "path": "/v1/project/inkjet/cap-status",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Nozzle settings",
+   "path": "/v1/project/inkjet/params",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Print alignment",
+   "path": "/v1/project/inkjet/offset",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink levels (X1 naming)",
+   "path": "/v1/project/printhead/ink-volume",
+   "sets": [
+    "guess"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink cartridge fitted (X1 naming)",
+   "path": "/v1/project/printhead/ink-status",
+   "sets": [
+    "guess"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink module details (X1 naming)",
+   "path": "/v1/project/printhead/info",
+   "sets": [
+    "guess"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink module details (X1 naming)",
+   "path": "/v1/project/printhead/printhead-info",
+   "sets": [
+    "guess"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink tanks",
+   "path": "/v1/project/device/ink-tank",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Maintenance tanks",
+   "path": "/v1/project/device/maintenance-tank",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Print head readings",
+   "path": "/v1/project/device/printer-head-param",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Doors, lid and filter",
+   "path": "/v1/project/device/peripheral-status",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Temperature and humidity",
+   "path": "/v1/project/device/temp-humity",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Light",
+   "path": "/v1/project/device/fill-light",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "All settings and counters",
+   "path": "/v1/project/device/config/all",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Print queue",
+   "path": "/v1/project/task/list",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Free job storage",
+   "path": "/v1/project/task/cache-info",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Print accessories",
+   "path": "/v1/project/accessories/info",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Model, serial and firmware",
+   "path": "/v1/device/machineInfo",
+   "sets": [
+    "classic",
+    "mf1pl",
+    "zh009pl"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Current state",
+   "path": "/v1/device/runtime-infos",
+   "sets": [
+    "classic",
+    "mf1pl",
+    "zh009pl"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Current state",
+   "path": "/v1/device/runningStatus",
+   "sets": [
+    "p2s",
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Settings",
+   "path": "/v1/device/configs",
+   "sets": [
+    "classic",
+    "zh009pl",
+    "zy015pl"
+   ],
+   "data": {
+    "alias": "config",
+    "type": "user",
+    "kv": [
+     "flameAlarm",
+     "beepEnable",
+     "gapCheck",
+     "machineLockCheck",
+     "autoSleepEnable",
+     "fillLightBrightFront",
+     "fillLightBrightBack",
+     "fillLightBrightness",
+     "purifierTimeout",
+     "workingMode",
+     "airAssistDelay",
+     "airassistCut",
+     "airassistGrave",
+     "sleepTimeout",
+     "sleepTimeoutOpenGap",
+     "printToolType",
+     "mdMode"
+    ]
+   }
+  },
+  {
+   "group": "Machine",
+   "label": "Settings",
+   "path": "/v1/config/get",
+   "sets": [
+    "p2s",
+    "zy013pl"
+   ],
+   "data": {
+    "alias": "config",
+    "type": "user",
+    "kv": [
+     "flameAlarm",
+     "beepEnable",
+     "gapCheck",
+     "machineLockCheck",
+     "autoSleepEnable",
+     "fillLightBrightFront",
+     "fillLightBrightBack",
+     "fillLightBrightness",
+     "purifierTimeout",
+     "workingMode",
+     "airAssistDelay",
+     "airassistCut",
+     "airassistGrave",
+     "sleepTimeout",
+     "sleepTimeoutOpenGap",
+     "printToolType",
+     "mdMode"
+    ]
+   }
+  },
+  {
+   "group": "Machine",
+   "label": "Job totals",
+   "path": "/v1/device/statistics",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Job totals",
+   "path": "/v1/device/workingInfo",
+   "sets": [
+    "p2s",
+    "dt",
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Active alarms",
+   "path": "/v1/device/alarms",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Peripheral list",
+   "path": "/v1/peripherals",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Network interfaces",
+   "path": "/v1/wifi/interfaces",
+   "sets": [
+    "classic",
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "Machine",
+   "label": "Wi-Fi name",
+   "path": "/v1/wifi/connected-ssid",
+   "sets": [
+    "classic",
+    "mf1pl",
+    "zy015pl"
+   ]
+  },
+  {
+   "group": "Job",
+   "label": "Progress",
+   "path": "/v1/processing/progress",
+   "sets": [
+    "classic",
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "Job",
+   "label": "Work time",
+   "path": "/v1/processing/worktime",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Job",
+   "label": "Job type",
+   "path": "/v1/processing/type",
+   "sets": [
+    "classic",
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "Job",
+   "label": "Batch mode",
+   "path": "/v1/processing/batch",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Job",
+   "label": "Power-cut recovery",
+   "path": "/v1/processing/powerResume",
+   "sets": [
+    "classic"
+   ],
+   "params": {
+    "action": "query"
+   }
+  },
+  {
+   "group": "Hardware",
+   "label": "UV laser status",
+   "path": "/v1/device/uv-laser",
+   "sets": [
+    "f2uv"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Engraving lens",
+   "path": "/v1/peripheral/param",
+   "sets": [
+    "f2uv",
+    "classic",
+    "m1u",
+    "zh009pl",
+    "zy013pl"
+   ],
+   "params": {
+    "type": "cj_check"
+   },
+   "data": {
+    "action": "get"
+   }
+  },
+  {
+   "group": "Hardware",
+   "label": "Camera settings",
+   "path": "/v1/camera/params",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "group": "Ink",
+   "label": "Ink bottles",
+   "path": "/v1/peripheral/ink_bottle",
+   "sets": [
+    "dt"
+   ]
+  },
+  {
+   "group": "Hardware",
+   "label": "Heater temperature",
+   "path": "/v1/peripheral/heater_temp",
+   "sets": [
+    "dt"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Flame Picture",
+   "path": "/v1/camera/fire-record",
+   "sets": [
+    "js001pl",
+    "js002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Delay Param",
+   "path": "/v1/project/motion/delay-param",
+   "sets": [
+    "js001pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Lead Ratio",
+   "path": "/v1/project/motion/get-axis-lead-ratio",
+   "sets": [
+    "js001pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Input Shaper Time Window",
+   "path": "/v1/project/motion/input-shaper-time-window",
+   "sets": [
+    "js001pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Power Cutoff",
+   "path": "/v1/project/motion/power-cutoff",
+   "sets": [
+    "js001pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Galvo Para",
+   "path": "/v1/project/motion/request-galvo-para",
+   "sets": [
+    "js001pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Cartridge Record",
+   "path": "/v1/project/printhead/cartridge/record",
+   "sets": [
+    "js001pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Error Tracking",
+   "path": "/v1/project/error-tracking/data",
+   "sets": [
+    "js002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Cartridge Record",
+   "path": "/v1/project/inkjet/cartridge",
+   "sets": [
+    "js002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Cartridge Records",
+   "path": "/v1/project/inkjet/cartridge/all",
+   "sets": [
+    "js002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Laser Head Shaper",
+   "path": "/v1/project/laser-head/shaper",
+   "sets": [
+    "js002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Maintenance Tank",
+   "path": "/v1/peripheral/maintenanceTank",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Laminator Heat Temp",
+   "path": "/v1/project/accessories/laminator/heat-temp",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Laminator Temp Config",
+   "path": "/v1/project/accessories/laminator/temperature-config",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Device Extensions Config",
+   "path": "/v1/project/device-extensions/config",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Ink Stack State",
+   "path": "/v1/project/device/ink-stack",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Ink Moist Usage History",
+   "path": "/v1/project/task/ink-moist-usage-history",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Power Down Info",
+   "path": "/v1/project/task/power-down-info",
+   "sets": [
+    "dt002pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Global Cam Data",
+   "path": "/v1/camera/flash",
+   "sets": [
+    "hj003pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Capture Live Image",
+   "path": "/v1/camera/live",
+   "sets": [
+    "hj003pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Direct Start Process",
+   "path": "/v1/cnc/data",
+   "sets": [
+    "hj003pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Version",
+   "path": "/v1/system",
+   "sets": [
+    "hj003pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Weld Focus",
+   "path": "/v1/weld",
+   "sets": [
+    "hj003pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Global Calibration Data",
+   "path": "/v1/file/content",
+   "sets": [
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Version",
+   "path": "/v1/system/version_v2",
+   "sets": [
+    "zy013pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Hand Move Center Point",
+   "path": "/v1/camera/algorithm",
+   "sets": [
+    "zy015pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Sub Head Info",
+   "path": "/v1/device/subHeadInfo",
+   "sets": [
+    "zy015pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Cartridge Record",
+   "path": "/v1/printhead/cartridge/record",
+   "sets": [
+    "zy015pl"
+   ]
+  },
+  {
+   "group": "From the machine's plugin",
+   "label": "Cartridge Records",
+   "path": "/v1/printhead/cartridge/records",
+   "sets": [
+    "zy015pl"
+   ]
+  }
+ ],
+ "writes": [
+  {
+   "label": "Change settings",
+   "command": "PUT /v1/platform/device/config",
+   "sets": [
+    "platform"
+   ]
+  },
+  {
+   "label": "Set light brightness",
+   "command": "PUT /v1/project/peripheral/fill-light",
+   "sets": [
+    "x1",
+    "m2"
+   ]
+  },
+  {
+   "label": "Start, pause, resume or cancel a job",
+   "command": "POST /v1/project/device/control",
+   "sets": [
+    "platform"
+   ]
+  },
+  {
+   "label": "Home the head",
+   "command": "POST /v1/project/control/home",
+   "sets": [
+    "x1",
+    "m2"
+   ]
+  },
+  {
+   "label": "Move the feeder clamp",
+   "command": "POST /v1/project/peripheral/feeder-press",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "label": "Update inkjet module firmware",
+   "command": "POST /v1/project/printhead/upgrade",
+   "sets": [
+    "x1"
+   ]
+  },
+  {
+   "label": "Move the head",
+   "command": "POST /v1/project/control/absolute-move",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "label": "Run a print head clean",
+   "command": "POST /v1/project/inkjet/clean",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "label": "Cap the print head",
+   "command": "POST /v1/project/inkjet/cap",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "label": "Change nozzle settings",
+   "command": "PUT /v1/project/inkjet/params",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "label": "Change print alignment",
+   "command": "PUT /v1/project/inkjet/offset",
+   "sets": [
+    "m2"
+   ]
+  },
+  {
+   "label": "Turn the light on or off",
+   "command": "POST /v1/project/device/fill-light",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "label": "Cancel a print",
+   "command": "POST /v1/project/task/cancel",
+   "sets": [
+    "o1"
+   ]
+  },
+  {
+   "label": "Change settings",
+   "command": "PUT /v1/device/configs",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Reset settings to factory defaults",
+   "command": "PUT /v1/device/configs/restore",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Start, pause or stop a job",
+   "command": "PUT /v1/processing/state",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Switch parts on or off, such as lights and fans",
+   "command": "PUT /v1/peripheral/param",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Move or focus the laser head",
+   "command": "POST /v1/laser-head/focus/control",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Change focus settings",
+   "command": "PUT /v1/laser-head/focus/parameter",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Change laser head settings",
+   "command": "PUT /v1/laser-head/parameter",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Change motion settings",
+   "command": "PUT /v1/motion_control/paramter",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Change camera settings",
+   "command": "PUT /v1/camera/params",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Change Wi-Fi details",
+   "command": "PUT /v1/wifi/credentials",
+   "sets": [
+    "classic"
+   ]
+  },
+  {
+   "label": "Update firmware",
+   "command": "PUT /v1/device/upgrade-mode",
+   "sets": [
+    "classic"
+   ]
+  }
+ ]
+}

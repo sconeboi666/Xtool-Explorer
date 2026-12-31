@@ -1,0 +1,42 @@
+:root{--bg:#eef1f0;--card:#fff;--ink:#17201e;--dim:#5e6c67;--line:#d8e0dd;--go:#0b6b57;--no:#a13a2a;--warn:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#101413;--card:#19201e;--ink:#e9efec;--dim:#9fada8;--line:#2c3733;--go:#63d2b4;--no:#f2917f;--warn:#e8b65a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:24px 18px 60px}
+.db-wrap{max-width:900px;margin:auto}
+.db-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;border-bottom:2px solid var(--go);padding-bottom:10px}
+.db-head h1{font-size:21px;margin:0}.db-sub{color:var(--dim);font-size:13px}
+.db-badge{margin-left:auto;background:var(--go);color:var(--bg);font-weight:700;padding:3px 10px;border-radius:999px;font-size:13px}
+#dash h2,.db-wrap h2{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px}
+#dash h3,.db-wrap h3{font-size:12px;color:var(--dim);margin:16px 0 6px}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
+.db-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.db-k{color:var(--dim);font-size:12px}.db-v{font-size:18px;font-weight:650;margin-top:3px;overflow-wrap:anywhere}
+.db-find{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0}
+.db-important{border-left-color:var(--no)}.db-note{border-left-color:var(--warn)}.db-ok{border-left-color:var(--go)}
+.db-ft{font-weight:650}.db-fa{color:var(--dim);font-size:12px;margin:1px 0 5px}.db-fd{font-size:14px}
+.db-kv{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.db-kv td,.db-kv th{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.db-kv th{color:var(--dim);font-weight:600}.db-kv tr:last-child td{border-bottom:0}
+.db-read{background:var(--card);border:1px solid var(--line);border-radius:9px;margin:6px 0;padding:9px 12px}
+.db-rrow{display:flex;gap:12px;align-items:center}.db-rl{flex:1;font-weight:600}
+.db-rn{color:var(--dim);font-size:12px;margin-top:4px}
+.db-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 16px;margin-top:7px}
+.db-field{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dotted var(--line);padding:2px 0}
+.db-field span{color:var(--dim)}.db-field b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.db-chip{font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.db-chip.db-ok{color:var(--go);background:color-mix(in srgb,var(--go) 15%,transparent)}
+.db-chip.db-bad{color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.db-chip.db-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.db-chip.db-no{color:var(--dim);background:color-mix(in srgb,var(--dim) 15%,transparent)}
+.db-muted{color:var(--dim)}.db-banner{background:var(--no);color:#fff;padding:10px 14px;border-radius:10px;font-weight:650;margin:12px 0}
+.db-dbg{font-size:11px;color:var(--warn);text-transform:none;letter-spacing:0;margin-left:6px}
+.db-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.db-reads:not(:has(.db-ckno:checked)) .db-bkno{display:none}
+.db-reads:not(:has(.db-ckref:checked)) .db-bkref{display:none}
+.db-rckrow{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 12px;font-size:13px;color:var(--dim)}
+.db-rckrow label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.db-bucket{background:var(--card);border:1px dashed var(--line);border-radius:9px;margin:7px 0}
+.db-bucket summary{padding:9px 12px;cursor:pointer;color:var(--dim);font-weight:600}
+.db-lite{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-top:1px solid var(--line);font-size:13px}
+.db-lite small{display:block;color:var(--dim);font-size:11px;overflow-wrap:anywhere}
+.db-rn2{color:var(--dim);font-size:12px;text-align:right;max-width:55%;overflow-wrap:anywhere}
+.db-foot{margin-top:26px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:12px}

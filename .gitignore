@@ -1,0 +1,25 @@
+# Build output
+/target/
+*.exe
+*.pdb
+
+# Old code, kept on the PC only
+/_removed_features/
+
+# Private: pairing keys, and anything saved from a real machine
+.xtool-explorer*.json
+.env*
+*.log
+*.tar.gz
+/xtool-*.html
+/xtool-*.csv
+/xtool-*.json
+*.gcode
+*.mxs
+*.xf
+
+# Editors and Windows
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

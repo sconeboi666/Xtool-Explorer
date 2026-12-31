@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>xTool Explorer</title>
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#18211f;--dim:#5b6965;--line:#d9e0dd;--go:#0b6b57;--no:#a13a2a;--warn:#855800}
+@media(prefers-color-scheme:dark){:root{--bg:#121716;--card:#1b2220;--ink:#e8eeec;--dim:#9daca7;--line:#303a37;--go:#5fcfb2;--no:#f0917f;--warn:#e6b450}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 18px 60px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 6px}h3{font-size:14px;margin:18px 0 4px;color:var(--dim)}
+p{margin:4px 0 12px;color:var(--dim)}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input:not([type=checkbox]){font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);width:210px}
+button{font:inherit;font-weight:600;padding:9px 15px;border-radius:7px;border:1px solid var(--go);background:transparent;color:var(--go);cursor:pointer}
+button.main{background:var(--go);color:var(--card)}button.chip{padding:5px 11px;font-size:14px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#state{margin-top:10px}#msg{color:var(--no);margin-top:8px}#msg:empty,#alarm:empty{display:none}#alarm{background:var(--no);color:#fff;border-radius:7px;padding:10px 14px;margin-top:12px;font-weight:600}.call{color:var(--warn);font-weight:600}
+.item{border-top:1px solid var(--line);padding:9px 0}.item summary,.flat{display:grid;grid-template-columns:1fr minmax(120px,auto);gap:4px 14px}
+.item summary{cursor:pointer}.item small{color:var(--dim);display:block;overflow-wrap:anywhere}.tag{font-weight:600;text-align:right;overflow-wrap:anywhere;max-width:360px}
+.yes,.ok{color:var(--go)}.no,.info{color:var(--dim)}.refused,.check,.important{color:var(--no)}.silent,.skipped,.note{color:var(--warn)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--bg);padding:10px;border-radius:7px;max-height:340px;overflow:auto}
+@media(max-width:560px){.item summary,.flat{grid-template-columns:1fr}.tag{text-align:left}}
+nav.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:16px 0 18px;position:sticky;top:0;background:var(--bg);z-index:5}nav.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--dim);padding:10px 16px;margin-bottom:-1px}nav.tabs button.main{background:transparent;color:var(--go);border-bottom-color:var(--go)}
+.live{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}.shot{margin:0}.shot img,.shot div{width:220px;height:220px;border:1px solid var(--line);border-radius:10px;background:#fff;object-fit:contain;display:block}
+.shot div{background:var(--bg);color:var(--dim);display:grid;place-content:center;text-align:center;padding:16px;font-size:14px}.shot figcaption{color:var(--dim);font-size:13px;margin-top:6px}
+.now{font-size:28px;font-weight:650;line-height:1.2}.bar{height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:var(--go);transition:width .6s}.bar.held i{background:var(--warn)}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:0 0 14px}.times dt{color:var(--dim);font-size:13px}.times dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.live{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style><main><h1>xTool Explorer</h1><p>See everything your xTool machine reports, and what can be read or written.</p>
+<section id="connect"><div id="connfull"><h2>Connect</h2><p>Close xTool Studio first. Plug the machine in by USB, or put it on the same network as this computer.</p>
+<div class="row"><button type="button" class="main" id="find">Find machines</button><span id="finding"></span></div><div class="row" id="found2" style="margin:10px 0"></div>
+<form class="row" id="f"><label for="ip">Or enter an IP address</label><input id="ip" placeholder="192.168.1.50" autocomplete="off"><input id="tok" placeholder="pairing token (optional)" autocomplete="off" style="flex:1;min-width:120px"><button id="go">Connect</button></form>
+<div class="row" id="saved" style="margin-top:10px"></div></div>
+<div class="row" id="connbar"><div id="state" role="status" style="flex:1;min-width:0"></div><button type="button" id="off">Disconnect</button></div>
+<div id="msg" role="alert"></div><div id="alarm" role="alert"></div></section>
+<nav class="tabs"><button class="main" id="tabLive">Live</button><button id="tabDash">Dashboard</button><button id="tabCam">Camera</button><button id="tabDetails">Tools</button><button id="tabHelp">Help</button></nav>
+<section id="livepane"><p id="liveoff">Connect to a machine to see what it’s doing.</p><div class="live" id="live"><figure class="shot" id="livepic"></figure><div id="livenow"></div></div>
+<div class="row" style="border-top:1px solid var(--line);padding-top:14px;margin-top:18px"><button id="poptest">Test pop-up</button><span id="popinfo" style="color:var(--dim);font-size:14px;flex:1;min-width:200px">A Windows pop-up tells you when a job finishes or an alarm goes off. Keep the app open and connected. Minimising it is fine.</span></div></section>
+<section id="dashpane"><div class="row" style="margin-bottom:10px"><label for="scanas">Command set</label><select id="scanas" style="flex:1;min-width:140px"></select></div><div class="row" style="margin-bottom:6px"><button class="main" id="scan">↻ Scan</button><button id="savehtml">Save dashboard</button><button id="dashcsv">Save CSV</button><button id="save">Save report (JSON)</button><span id="prog"></span></div><p style="margin:0 0 14px;font-size:13px;color:var(--dim)">Scan sends read commands only and may wake the machine. Saved files hide network details, names and most of each serial number.</p><div id="dash" class="db-wrap"></div></section>
+<section id="campane" style="display:none"><h2>Camera</h2>
+<p>The F2 Ultra UV has no live video (xTool disabled it in firmware), so this takes still photos. Tick <b>Live</b> to refresh about once a second.</p>
+<div class="row"><select id="camname"><option value="main">Main camera</option><option value="deep">Deep / close camera</option></select>
+<button class="main" id="camshot">Take photo</button><button id="camfire">Flame-event frame</button><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="camlive"> Live</label><span id="caminfo"></span></div>
+<img id="cam" alt="" style="max-width:100%;margin-top:12px;border-radius:10px;border:1px solid var(--line);display:none"></section>
+<div id="details">
+<section><h2>G-code on the machine</h2><p>Pull the framing path, or the last job on machines that keep it as plain G-code. The F2 Ultra UV keeps its job in a different file (<code>tmp.xf</code>), so <b>Pull current job</b> finds nothing there. See its picture on the Live tab.</p>
+<div class="row"><button class="main" id="gcjob">Pull current job</button><button id="gcframe">Pull framing</button><span id="gcinfo"></span></div>
+<pre id="gcprev" style="max-height:300px;overflow:auto;background:var(--bg);padding:10px;border-radius:7px;white-space:pre-wrap;font-size:12px"></pre></section>
+<section><h2>Maintenance</h2><p>Download the machine's own log for an xTool support ticket. Autofocus and screen wake/sleep are the only commands this app ever sends; everything else is read-only.</p>
+<div class="row"><button class="main" id="logdl">Download device log</button><span id="loginfo"></span></div>
+<div class="row" style="margin-top:8px"><button id="scrwake">Wake screen</button><button id="scrsleep">Sleep screen</button><span id="scrinfo"></span></div><p style="margin:14px 0 4px;font-weight:600">Autofocus</p><p style="margin:0 0 8px;font-size:13px;color:var(--dim)">Runs the machine’s own autofocus: it measures the material and sets the focus height itself, then returns to idle. The head moves. Only works when the machine is idle.</p><div class="row"><button id="autofocus">Run autofocus</button><button id="afstop">Stop</button><span id="afinfo"></span></div></section>
+<section><h2>Find a value</h2><p>Searches every answer from the scan, plus the live messages.</p>
+<div class="row"><label for="q">Search</label><input id="q" autocomplete="off"><span class="row" id="chips"></span></div><div id="found"></div></section>
+<section><h2>Compare two scans</h2><p>Keep a scan, change something such as the ink cartridge, then scan again to see what's different. Clocks, positions and signal strength change by themselves.</p>
+<button id="keep">Keep this scan</button><div id="diff"></div></section>
+<section><h2>What can be written</h2><p>This app doesn't send these commands, so they're untested on your machine.</p><div id="writes"></div>
+<h3>Safe write test</h3><p>Reads the buzzer setting, writes the same value back, then checks it. Nothing should change.</p>
+<button id="test">Test writing</button><div id="tests"></div></section>
+<section><h2>Live messages</h2><p>The latest of each message the machine sends by itself.</p><div id="pushes"></div></section>
+</div><section id="helppane" style="display:none">
+<h2>Help &amp; troubleshooting</h2>
+<h3>Can’t connect, or stuck on “Connecting…”</h3>
+<p style="color:var(--dim)">Close xTool Studio first — the machine allows only one control connection at a time, so if Studio holds it, this app can’t get in. Check the machine is powered on and awake (tap its screen), and that this PC is on the same network or joined by USB. If you typed an IP, double-check it, or use <b>Find machines</b>. A firewall can also block it — allow the app on your local network.</p>
+<h3>“Press the button” / pairing</h3>
+<p style="color:var(--dim)">The first time a new computer connects over the network, the machine wants you to press its physical button within about 15 seconds — a safety feature. To skip it, this app reuses the pairing token xTool Studio already saved on this PC: make sure Studio has connected to this machine at least once, then close Studio and connect here. Over USB, pairing needs no button.</p>
+<h3>“No token” / can’t reuse Studio’s pairing</h3>
+<p style="color:var(--dim)">The import looks in %APPDATA% for xTool Studio / xTool Creative Space. If you’ve never paired this machine in Studio on this PC, there’s nothing to reuse — use the button once. And close Studio before connecting: while it’s open it locks its own database and the token can’t be read.</p>
+<h3>Scan shows lots of “refused” or “not on this machine”</h3>
+<p style="color:var(--dim)">Normal. The app tries commands listed for many models; your machine only answers the ones it has. They’re bundled into the expandable groups — untick the hide boxes to see them.</p>
+<h3>Camera photo won’t load</h3>
+<p style="color:var(--dim)">The F2 Ultra UV has no live video (xTool disabled it in firmware), so only still photos work. The machine must be connected and idle — try again after a scan.</p>
+<h3>G-code pull says “file not found (-7)”</h3>
+<p style="color:var(--dim)">Expected on the F2 Ultra UV. It keeps the job as <code>tmp.xf</code>, not <code>tmp.gcode</code>. The Live tab reads the picture and time from that file.</p>
+<h3>No job picture on the Live tab</h3>
+<p style="color:var(--dim)">The picture is fetched when a job is loaded and waiting for the button, or after it ends. If you connect while a job is already running, the app leaves the machine alone until you press <b>Get picture now</b>. X1 job pictures aren’t supported yet.</p>
+<h3>No Windows pop-ups</h3>
+<p style="color:var(--dim)">Press <b>Test pop-up</b> on the Live tab. If nothing shows, open Windows <b>Settings › System › Notifications</b>. Check that notifications are on, Do not disturb is off, and <b>Windows PowerShell</b> is allowed (Windows shows the pop-ups under that name). The app must stay open and connected.</p>
+<h3>Time left looks wrong</h3>
+<p style="color:var(--dim)">It’s xTool Studio’s own estimate minus the time spent so far, the same sum the machine’s screen shows. Studio’s estimate can be a little off.</p>
+<h3>Autofocus does nothing / “machine is busy”</h3>
+<p style="color:var(--dim)">Autofocus only runs when the machine is idle — not mid-job, framing, or already focusing. Wait for it to finish and try again. Keep the lid closed and the bed clear; the head moves. Use <b>Stop</b> to cancel a focus in progress.</p>
+<h3>The app “has stopped”</h3>
+<p style="color:var(--dim)">Close the window and open xTool Explorer again.</p>
+<h3>Find your pairing token (fail-safe)</h3><p style="color:var(--dim)">Each computer gets a one-time pairing token from the machine the first time it connects, and xTool Studio saves it on this PC. You normally never need it — this app reuses it automatically. If auto-connect ever fails, grab it here and paste it into the <b>pairing token</b> box beside the IP address up top, then Connect.</p><div class="row"><button id="gettok">Get token from xTool Studio</button><span id="tokinfo"></span></div><div id="tokout" style="margin-top:8px"></div><p style="color:var(--dim);margin-top:8px">By hand: it’s a 32-character code (letters A–F and digits) kept by xTool Studio under <code>%APPDATA%\xTool Studio</code> in its database files. Close Studio first so the files aren’t locked.</p><h3>Is this safe?</h3>
+<p style="color:var(--dim)">The app is read-only except three things it does only when you click: wake/sleep the screen, the safe write-test (writes a value back unchanged), and autofocus. It never fires the laser or moves the axes on its own. Your pairing token and serial are shown on screen for debugging but are never included in any saved report or CSV.</p>
+</section></main>
+<script>
+const KEY="__KEY__",$=i=>document.getElementById(i);let last={},view=null,kept=null;
+const T={yes:"Works",no:"Not on this machine",refused:"Refused",silent:"No answer",check:"Check this",skipped:"Not run"};
+const CHIPS={Ink:"ink toner cartridge",Serials:"sn serial",Temperature:"temp tmp temperature",Firmware:"firmware version",Counters:"count time worktime total"};
+const api=(p,b)=>fetch("/api/"+p,{method:b?"POST":"GET",headers:{"X-Key":KEY,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});
+const when=t=>new Date(t).toLocaleString();
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function put(id,sig,make){if(!$(id))return;sig=JSON.stringify(sig);if(last[id]===sig)return;last[id]=sig;const box=$(id),open=new Set([...box.querySelectorAll("details[open]")].map(d=>d.dataset.k));
+ box.replaceChildren(...make());box.querySelectorAll("details").forEach(d=>{if(open.has(d.dataset.k))d.open=true})}
+function item(k,name,sub,tag,cls,data){const has=data!==undefined,d=el(has?"details":"div","item"),s=el(has?"summary":"div",has?"":"flat"),l=el("span");
+ l.append(el("span","",name),el("small","",sub));s.append(l,el("span","tag "+(cls||""),tag));d.append(s);d.dataset.k=k;if(has)d.append(el("pre","",JSON.stringify(data,null,2)));return d}
+// Every single value, with where it came from
+function fields(v){const out=[];const walk=(x,trail,src)=>{if(x&&typeof x==="object"&&Object.keys(x).length)for(const k in x)walk(x[k],trail?trail+" › "+k:k,src);else out.push({field:trail||"answer",value:typeof x==="string"?x:JSON.stringify(x),...src})};
+ v.reads.filter(r=>r.result==="yes").forEach(r=>walk(r.data,"",{label:r.label,path:r.path}));v.pushes.forEach(p=>walk(p.value,"",{label:"Live message",path:p.url}));return out}
+const words=s=>s.replace(/([a-z])([A-Z])/g,"$1 $2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+function finds(f,q){const terms=words(q),hay=words(f.label+" "+f.path+" "+f.field+" "+f.value);return CHIPS_ANY.has(q)?terms.some(t=>hay.some(h=>h.startsWith(t))):terms.every(t=>hay.some(h=>h.startsWith(t)))}
+const CHIPS_ANY=new Set(Object.values(CHIPS));let chip="";
+const row=f=>item(f.path+f.field,f.field,f.label+" · "+f.path,f.value);
+function results(){if(!view)return;const q=chip||$("q").value.trim(),all=q?fields(view).filter(f=>finds(f,q)):[];
+ put("found",[q,all,view.scannedAt],()=>!q?[]:!all.length?[el("p","","Nothing found. "+(view.scannedAt?"The machine didn't return anything matching.":"Scan the machine first."))]:[...all.slice(0,200).map(row),...(all.length>200?[el("p","","Showing the first 200 of "+all.length+".")]:[])]);
+ put("diff",[kept&&kept.at,view.scannedAt,view.scanning],()=>{if(!kept)return[];const p=[el("p","","Kept: "+kept.model+", "+when(kept.at))];if(view.scanning||!view.scannedAt||view.scannedAt===kept.at)return[...p,el("p","","Now make your change and scan again.")];
+  const key=f=>f.path+"|"+f.field,scan=fields({...view,pushes:[]}),now=new Map(scan.map(f=>[key(f),f])),old=new Map(kept.fields.map(f=>[key(f),f])),o=[];
+  new Set([...old.keys(),...now.keys()]).forEach(k=>{const a=old.get(k),b=now.get(k);if(!a||!b||a.value!==b.value)o.push(item(k,(a||b).field,(a||b).label+" · "+(a||b).path,(a?a.value:"(not there)")+" → "+(b?b.value:"(not there)")))});
+  return[...p,el("p","",o.length?o.length+" values are different:":"Nothing is different."),...o]})}
+function draw(v){view=v;const on=v.phase==="on",wait=v.phase==="connecting"||v.phase==="button";
+ $("go").disabled=wait||on;$("connfull").style.display=on?"none":"";$("off").disabled=v.phase==="off";$("scan").disabled=!on||v.scanning;$("test").disabled=!on||v.scanning||!v.model;$("save").disabled=!v.reads.length||v.scanning;$("dashcsv").disabled=!v.reads.length||v.scanning;$("camshot").disabled=!on;$("camfire").disabled=!on;$("gcjob").disabled=!on;$("gcframe").disabled=!on;$("logdl").disabled=!on;$("scrwake").disabled=!on;$("scrsleep").disabled=!on;$("autofocus").disabled=!on||v.scanning;$("afstop").disabled=!on;if(!on)stopLive();$("keep").disabled=!v.scannedAt||v.scanning;
+ $("state").className=v.phase==="button"?"call":"";
+ const st={off:"Not connected",connecting:"Connecting…",button:"Press the button on the machine now. You have about 15 seconds.",on:"Connected to "+(v.model||"a machine this app doesn't recognise, so it will try every command")+(v.usb?" by USB, ":" over the network, ")+v.host+(v.mode?". State: "+DB.mode(v.mode):"")}[v.phase];
+ if($("state").textContent!==st)$("state").textContent=st;if($("msg").textContent!==v.message)$("msg").textContent=v.message;
+ $("prog").textContent=v.scanning?"Checking "+v.reads.length+" of "+v.total:v.scannedAt?v.reads.filter(r=>r.result==="yes").length+" of "+v.reads.length+" commands work. Scanned "+when(v.scannedAt):"";
+ $("find").disabled=v.finding||wait;$("finding").textContent=v.finding?"Looking…":v.found&&!v.found.length?"Nothing found. Check the machine is on, or enter its IP address.":"";
+ const pick=(m,t)=>{const b=el("button","chip",t);b.type="button";b.disabled=wait||on||m.old;b.onclick=()=>{$("ip").value=m.ip;act("connect",{ip:m.ip})};return b};
+ put("found2",[v.found,wait||on],()=>(v.found||[]).map(m=>pick(m,m.name+(m.usb?" · USB":" · "+m.ip)+(m.old?" (not supported)":""))));
+ put("saved",[v.saved,wait||on],()=>v.saved.length?[el("span","","Used before:"),...v.saved.map(m=>pick(m,m.name+" · "+m.ip))]:[]);
+ put("reads",v.reads,()=>{const o=[];[true,false].forEach(k=>{const rs=v.reads.filter(r=>r.known===k);if(!rs.length)return;[...new Set(rs.map(r=>r.group))].forEach(g=>{o.push(el("h3","",g+(k?"":" (listed for other machines)")));
+  rs.filter(r=>r.group===g).forEach(r=>o.push(item(r.path,r.label,r.path+" · Listed for: "+r.origin+(r.note?" · "+r.note:""),T[r.result],r.result,r.result==="yes"?r.data:undefined)))})});return o.length?o:[el("p","","Nothing scanned yet.")]});
+ put("writes",[v.writes,v.model],()=>v.writes.length?v.writes.map(w=>item(w.command,w.label,w.command,"Listed for: "+w.origin)):[el("p","","Connect to a recognised machine to see its list.")]);
+ put("tests",v.tests,()=>v.tests.map(t=>item(t.name,t.name,t.note,T[t.result],t.result)));
+ put("pushes",v.pushes,()=>v.pushes.length?v.pushes.map(p=>item(p.url,p.url,"Last sent "+when(p.at),"","",p.value)):[el("p","","Nothing yet.")]);scanAsUpdate(v);renderLive(v);renderExtra(v);putDash(v);results()}
+function levels(h){return Object.entries(h.values).map(([k,v])=>k.split(" > ").slice(-2).join(" ")+": "+v).join(",  ")}
+function renderExtra(v){
+ $("alarm").textContent=v.alarm?("\u26a0 "+(v.alarm.text||"Alarm from the machine")+" ("+when(v.alarm.at)+")"):"";
+}
+async function tick(){try{draw(await(await api("view")).json())}catch(e){$("msg").textContent="The app has stopped responding. Close it and open it again."}setTimeout(tick,1000)}
+async function act(p,b){try{const r=await api(p,b||{});if(!r.ok)alert((await r.json()).error)}catch(e){}}
+Object.entries(CHIPS).forEach(([n,q])=>{const b=el("button","chip",n);b.onclick=()=>{chip=q;$("q").value="";results()};$("chips").append(b)});
+$("q").oninput=()=>{chip="";results()};$("f").onsubmit=e=>{e.preventDefault();act("connect",{ip:$("ip").value.trim(),token:$("tok").value.trim()})};$("find").onclick=()=>act("find");$("off").onclick=()=>act("disconnect");
+$("scan").onclick=()=>{const m=$("scanas").value;act("scan",{everything:m==="__all__",as:(m&&m!=="__all__")?m:null});};
+$("keep").onclick=()=>{kept={at:view.scannedAt,model:view.model||"Unknown machine",fields:fields({...view,pushes:[]})};results()};
+$("test").onclick=()=>{if(confirm("This reads the buzzer setting and writes the same value back to the machine. Continue?"))act("test")};
+$("save").onclick=async()=>{const r=await(await api("report")).json(),a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"}));
+ a.download="xtool-report-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".json";a.click()};
+// Builds a standalone HTML dashboard from a saved report object.
+// Shared by the app (inlined into the page) and the sample renderer.
+// Dashboard renderer, shared by the app (inlined) and the file export.
+// Produces a readable view with human labels from a report/view object.
+// Dashboard renderer, shared by the app (inlined) and the file export.
+// Produces a readable view with human labels from a report/view object.
+// Dashboard renderer, shared by the app (inlined) and the file export.
+// Produces a readable view with human labels from a report/view object.
+// Dashboard renderer, shared by the app (inlined) and the file export.
+// Produces a readable view with human labels from a report/view object.
+// Dashboard renderer, shared by the app (inlined) and the file export.
+// Produces a readable view with human labels from a report/view object.
+(function(root){
+  const MAP = {
+    autoSleepEnable:"Auto-sleep", beepEnable:"Beeper", flameAlarm:"Flame alarm",
+    gapCheck:"Material gap check", machineLockCheck:"Safety-key check", mdMode:"Material-detect mode",
+    purifierTimeout:"Purifier run-on (min)", workingMode:"Working mode",
+    fillLightBrightFront:"Front light", fillLightBrightBack:"Rear light", front:"Front light", back:"Rear light",
+    numOnlineWorking:"Jobs run from the app", numOfflineWorking:"Jobs run from the button",
+    clickFlashDrive:"USB-drive job starts", clickLocalFile:"Local-file job starts",
+    flashDriveGoProcessing:"USB-drive jobs run", localFileGoProcessing:"Local-file jobs run",
+    insertFlashDrive:"USB-drive inserts", lastProcessed:"Last job source", fireboxV1_5Used:"Fire-box used",
+    cpuTemp:"CPU temperature", devTime:"Machine clock", uv_ready:"UV laser",
+    state:"State", stateMCU:"Lid (controller)", stateRK3562:"Lid (mainboard)",
+    fieldLensType:"Field lens", CJ_DetValue:"Lens detected", CJ_SwitchValue:"Lens switch reading",
+    curMode:"Current mode", subMode:"Sub-mode", desc:"Detail", taskId:"Task ID", curAlarmInfo:"Current alarms", alarmInfo:"Alarm history", alarm:"Alarm", devTime:"Machine clock", printType:"Job type",
+    pitch:"Pitch", roll:"Roll", yaw:"Yaw", ssid:"Wi-Fi network", rssi:"Wi-Fi signal",
+    worktime:"Total run time", worktimes:"Total jobs", standbyTime:"Standby time",
+    package_version:"Firmware", build_time:"Firmware built", sn:"Serial", machineType:"Model code",
+    laserType:"Laser type", laserPower:"Laser power (W)", status:"Status", time:"Time",
+  };
+  const MODES={P_IDLE:"Idle",IDLE:"Idle",P_SLEEP:"Asleep",SLEEP:"Asleep",P_WORKING:"Running a job",WORKING:"Running a job",WORKPLAY:"Running a job",P_PAUSE:"Paused",WORKPAUSE:"Paused",P_WORK:"Ready to start",P_AUTOFOCUS:"Focusing",P_FINISH:"Job finished",P_WORK_DONE:"Job finished",P_READY:"Ready",WORKREADY:"Ready",P_MEASURE:"Measuring",MEASURE:"Measuring",P_UPGRADE:"Updating firmware",UPGRADE:"Updating firmware",P_BOOT:"Starting up",INITIAL:"Starting up",BUSY:"Busy"};
+  const prettify = k => String(k)
+    .replace(/([a-z0-9])([A-Z])/g,"$1 $2").replace(/[_\-]+/g," ")
+    .replace(/\s+/g," ").trim().replace(/^./,c=>c.toUpperCase());
+  const label = k => MAP[k] || prettify(k);
+  const mode = m => !m ? "—" : (MODES[String(m).toUpperCase()] || prettify(String(m).replace(/^P_/i,"")));
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function value(k, v){
+    if (typeof v === "boolean") return v ? "On" : "Off";
+    if (k==="mode"||k==="subMode") return mode(v);
+    if (k==="uv_ready") return String(v)==="1" ? "Ready" : "Not ready";
+    if (k==="cpuTemp" && typeof v==="number") return (v>1000?v/1000:v).toFixed(1)+" °C";
+    if (k==="worktime" && typeof v==="number") return (v/3600).toFixed(1)+" h";
+    if (k==="standbyTime" && typeof v==="number") return (v/3600).toFixed(1)+" h";
+    if (k==="rssi") return v+" dBm";
+    if ((k==="state"||k==="stateMCU"||k==="stateRK3562") ) return String(v).toLowerCase()==="on"?"Closed / on":"Open / off";
+    if (Array.isArray(v)) return v.join(", ");
+    return v;
+  }
+  // flatten to depth 2 scalar key/values, skipping big nested trees (firmware)
+  function pairs(obj){
+    const out=[];
+    const skip = new Set(["firmware","ble","ip","wlan","accessories","accessories_status","accessories_bootloader_status","version","hardware"]);
+    for (const [k,v] of Object.entries(obj||{})){
+      if (v==null) continue;
+      if (typeof v==="object" && !Array.isArray(v)){
+        if (skip.has(k)) continue;
+        for (const [k2,v2] of Object.entries(v)){
+          if (v2==null || v2==="" || typeof v2==="object") continue;
+          const name = ["mode","state","status","value"].includes(k2) ? label(k) : label(k)+" – "+label(k2);
+          out.push([name, value(k2,v2)]);
+        }
+      } else if (v!=="") {
+        out.push([label(k), value(k,v)]);
+      }
+    }
+    return out;
+  }
+
+  const when = t => t ? new Date(t).toLocaleString() : "";
+  const cmpVer = (a,b)=>{const na=String(a).match(/\d+/g)||[],nb=String(b).match(/\d+/g)||[];for(let i=0;i<Math.max(na.length,nb.length);i++){const x=+(na[i]||0),y=+(nb[i]||0);if(x!==y)return x<y?-1:1;}return 0;};
+  const readData=(reads,...n)=>{const h=(reads||[]).find(x=>x.result==="yes"&&n.some(s=>(x.path||"").includes(s)));return h?h.data:null;};
+
+  function body(r,opts){
+    opts=opts||{};
+    const reads = Array.isArray(r.reads)?r.reads:[];
+    const info = r.info||{};
+    const dataOf = (...n)=>{const h=reads.find(x=>x.result==="yes"&&n.some(s=>(x.path||"").includes(s)));return h?h.data:null;};
+    const num = v=>typeof v==="number"?v:null;
+    const stats=dataOf("/device/statistics")||{}, rt=dataOf("/runtime-infos")||{}, cfg=dataOf("/device/configs","/platform/device/config")||{};
+    const uv=dataOf("/uv-laser")||{}, cover=dataOf("type=gap")||{}, lock=dataOf("type=machine_lock")||{};
+    const fw=(info.firmware||{}).package_version;
+    const hrs = num(info.worktime)!=null ? (info.worktime/3600).toFixed(0)+" h" : null;
+    const jobs = num(info.worktimes)!=null ? info.worktimes : (num(stats.numOnlineWorking)!=null?stats.numOnlineWorking+(stats.numOfflineWorking||0):null);
+    let cpu=num(rt.cpuTemp); if(cpu!=null) cpu=(cpu>1000?cpu/1000:cpu).toFixed(1)+" °C";
+    const area = info.workSize?Math.round(info.workSize.x)+" × "+Math.round(info.workSize.y)+" mm":null;
+    const onoff = v=>v==null?null:(String(v).toLowerCase().match(/^(on|1|true|install|closed)/)?"Yes":"No");
+    const tiles=[["Model",r.model],["State",mode(r.mode)],["Firmware",fw],["Serial",info.sn],["Jobs run",jobs],
+      ["Run time",hrs],["CPU temp",cpu],["UV laser",uv.uv_ready!=null?(String(uv.uv_ready)==="1"?"Ready":"Not ready"):null],
+      ["Lid / cover",onoff(cover.stateMCU||cover.state)],["Safety key",onoff(lock.state)],["Work area",area]
+    ].filter(t=>t[1]!=null&&t[1]!=="");
+    const tileHTML = tiles.map(([k,v])=>`<div class="db-tile"><div class="db-k">${esc(k)}</div><div class="db-v">${esc(v)}</div></div>`).join("");
+
+    const cfgRows = Object.entries(cfg).map(([k,v])=>`<tr><td>${esc(label(k))}</td><td>${esc(value(k,v))}</td></tr>`).join("");
+    const cfgHTML = cfgRows?`<table class="db-kv">${cfgRows}</table>`:"";
+
+    const hist = Array.isArray(r.history)?r.history:[];
+    const histHTML = hist.length?`<table class="db-kv"><tr><th>When</th><th>Levels</th></tr>`+
+      [...hist].reverse().map(h=>`<tr><td>${esc(when(h.at))}</td><td>${esc(Object.entries(h.values||{}).map(([k,v])=>k.split(" > ").slice(-1)[0]+": "+v).join(",  "))}</td></tr>`).join("")+`</table>`:"";
+
+    const okCount=reads.filter(x=>x.result==="yes").length;
+    const yesReads=reads.filter(x=>x.result==="yes");
+    const noReads=reads.filter(x=>x.result==="no");
+    const badReads=reads.filter(x=>!["yes","no"].includes(x.result));
+    const card=x=>{
+      const kv = x.data && typeof x.data==="object" ? pairs(x.data) : [];
+      const kvHTML = kv.length?`<div class="db-fields">`+kv.map(([k,v])=>`<div class="db-field"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")+`</div>`:"";
+      return `<div class="db-read"><div class="db-rrow"><span class="db-rl">${esc(x.label)}</span><span class="db-chip db-ok">Works</span></div>${kvHTML}</div>`;
+    };
+    const lite=x=>`<div class="db-lite"><span>${esc(x.label)}<small>${esc(x.group)} · ${esc(x.path)}</small></span>${x.note?`<span class="db-rn2">${esc(x.note)}</span>`:""}</div>`;
+    const bucket=(title,arr,cls)=>arr.length?`<details class="db-bucket ${cls}"><summary>${esc(title)} (${arr.length})</summary>${arr.map(lite).join("")}</details>`:"";
+    const groups=[...new Set(yesReads.map(x=>x.group))];
+    const yesHTML = groups.map(g=>`<h3>${esc(g)}</h3>`+yesReads.filter(x=>x.group===g).map(card).join("")).join("");
+    const controls = `<div class="db-rckrow">`+
+      (noReads.length?`<label><input type="checkbox" class="db-ckno"> Show “not on this machine” (${noReads.length})</label>`:"")+
+      (badReads.length?`<label><input type="checkbox" class="db-ckref"> Show refused / errors (${badReads.length})</label>`:"")+`</div>`;
+    const readHTML = controls + yesHTML +
+      bucket("Not on this machine", noReads, "db-bkno") +
+      bucket("Refused / errors", badReads, "db-bkref");
+
+    const toks = (opts.showTokens && Array.isArray(r.tokens) && r.tokens.length)
+      ? `<h2>Pairing tokens <span class="db-dbg">debug · on screen only</span></h2>
+         <p class="db-muted">These let this computer reconnect without the machine button. They are kept out of the saved/exported report.</p>
+         <table class="db-kv"><tr><th>Machine / source</th><th>Token</th></tr>`+
+         r.tokens.map(t=>`<tr><td>${esc(t.host)}${t.source?` <span class="db-muted">(${esc(t.source)})</span>`:""}</td><td class="db-mono">${esc(t.token)}</td></tr>`).join("")+`</table>`
+      : "";
+    const fwo = info.firmware||{};
+    const fwInstalled = fwo.package_version;
+    let fwHTML="";
+    if (fwInstalled){
+      const latest = r.firmwareLatest;
+      let verdict="";
+      if (latest){ const c=cmpVer(fwInstalled,latest);
+        const cls = c<0?"important":(c>0?"note":"ok");
+        const msg = c<0?("A newer firmware is listed: "+latest+". Update from xTool Studio."):(c>0?("Newer than the reference build ("+latest+")."):"Up to date with the reference build.");
+        verdict=`<div class="db-find db-${cls}"><div class="db-ft">${c<0?"Update available":(c>0?"Ahead of reference":"Up to date")}</div><div class="db-fd">${esc(msg)}</div></div>`;
+      }
+      const rows=[["Installed",fwInstalled],["Built",fwo.build_time]].concat(Object.entries(fwo.version||{}).map(([k,v])=>[label(k),v])).filter(x=>x[1]!=null&&x[1]!=="");
+      fwHTML=`<h2>Firmware</h2>${verdict}<table class="db-kv">`+rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")+`</table>`;
+    }
+    const alarm = r.alarm?`<div class="db-banner">⚠ ${esc(r.alarm.text||r.alarm.url||"Alarm")} at ${esc(when(r.alarm.at))}</div>`:"";
+    return `<header class="db-head"><h1>${esc(r.model||"xTool machine")}</h1><span class="db-sub">scanned ${esc(when(r.scannedAt))}</span><span class="db-badge">${esc(mode(r.mode))}</span></header>
+${alarm}
+<h2>Overview</h2><div class="db-grid">${tileHTML}</div>
+${fwHTML}
+${cfgHTML?`<h2>Settings</h2>${cfgHTML}`:""}
+${histHTML?`<h2>Ink over time</h2>${histHTML}`:""}
+<h2>Readings — ${okCount} of ${reads.length} returned data</h2><div class="db-reads">${readHTML}</div>
+${toks}
+<p class="db-foot">Serials, network details and tokens are masked, so this is safe to share with xTool.</p>`;
+  }
+
+  const CSS = `
+.db-wrap{max-width:900px;margin:auto}
+.db-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;border-bottom:2px solid var(--go);padding-bottom:10px}
+.db-head h1{font-size:21px;margin:0}.db-sub{color:var(--dim);font-size:13px}
+.db-badge{margin-left:auto;background:var(--go);color:var(--bg);font-weight:700;padding:3px 10px;border-radius:999px;font-size:13px}
+#dash h2,.db-wrap h2{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px}
+#dash h3,.db-wrap h3{font-size:12px;color:var(--dim);margin:16px 0 6px}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
+.db-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.db-k{color:var(--dim);font-size:12px}.db-v{font-size:18px;font-weight:650;margin-top:3px;overflow-wrap:anywhere}
+.db-find{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0}
+.db-important{border-left-color:var(--no)}.db-note{border-left-color:var(--warn)}.db-ok{border-left-color:var(--go)}
+.db-ft{font-weight:650}.db-fa{color:var(--dim);font-size:12px;margin:1px 0 5px}.db-fd{font-size:14px}
+.db-kv{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.db-kv td,.db-kv th{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.db-kv th{color:var(--dim);font-weight:600}.db-kv tr:last-child td{border-bottom:0}
+.db-read{background:var(--card);border:1px solid var(--line);border-radius:9px;margin:6px 0;padding:9px 12px}
+.db-rrow{display:flex;gap:12px;align-items:center}.db-rl{flex:1;font-weight:600}
+.db-rn{color:var(--dim);font-size:12px;margin-top:4px}
+.db-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 16px;margin-top:7px}
+.db-field{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dotted var(--line);padding:2px 0}
+.db-field span{color:var(--dim)}.db-field b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.db-chip{font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.db-chip.db-ok{color:var(--go);background:color-mix(in srgb,var(--go) 15%,transparent)}
+.db-chip.db-bad{color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.db-chip.db-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.db-chip.db-no{color:var(--dim);background:color-mix(in srgb,var(--dim) 15%,transparent)}
+.db-muted{color:var(--dim)}.db-banner{background:var(--no);color:#fff;padding:10px 14px;border-radius:10px;font-weight:650;margin:12px 0}
+.db-dbg{font-size:11px;color:var(--warn);text-transform:none;letter-spacing:0;margin-left:6px}
+.db-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.db-reads:not(:has(.db-ckno:checked)) .db-bkno{display:none}
+.db-reads:not(:has(.db-ckref:checked)) .db-bkref{display:none}
+.db-rckrow{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 12px;font-size:13px;color:var(--dim)}
+.db-rckrow label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.db-bucket{background:var(--card);border:1px dashed var(--line);border-radius:9px;margin:7px 0}
+.db-bucket summary{padding:9px 12px;cursor:pointer;color:var(--dim);font-weight:600}
+.db-lite{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-top:1px solid var(--line);font-size:13px}
+.db-lite small{display:block;color:var(--dim);font-size:11px;overflow-wrap:anywhere}
+.db-rn2{color:var(--dim);font-size:12px;text-align:right;max-width:55%;overflow-wrap:anywhere}
+.db-foot{margin-top:26px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:12px}`;
+  const ROOT = `:root{--bg:#eef1f0;--card:#fff;--ink:#17201e;--dim:#5e6c67;--line:#d8e0dd;--go:#0b6b57;--no:#a13a2a;--warn:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#101413;--card:#19201e;--ink:#e9efec;--dim:#9fada8;--line:#2c3733;--go:#63d2b4;--no:#f2917f;--warn:#e8b65a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:24px 18px 60px}`;
+
+  const api = {
+    css: CSS,
+    body,
+    mode,
+    csv: r => {
+      const reads=Array.isArray(r.reads)?r.reads:[]; const info=r.info||{};
+      const stats=readData(reads,"/device/statistics")||{}, rt=readData(reads,"/runtime-infos")||{}, cfg=readData(reads,"/device/configs","/platform/device/config")||{};
+      const rows=[["Section","Item","Value"]];
+      const add=(sct,k,v)=>{ if(v!=null&&v!=="") rows.push([sct,k,v]); };
+      add("Overview","Model",r.model); add("Overview","State",mode(r.mode));
+      add("Overview","Firmware",(info.firmware||{}).package_version); add("Overview","Serial",info.sn);
+      if(info.worktime!=null) add("Overview","Total run time (h)",(info.worktime/3600).toFixed(1));
+      if(info.worktimes!=null) add("Overview","Total jobs",info.worktimes);
+      if(rt.cpuTemp!=null) add("Overview","CPU temperature (C)",(rt.cpuTemp>1000?rt.cpuTemp/1000:rt.cpuTemp).toFixed(1));
+      for(const [k,v] of Object.entries(stats)) add("Job totals",label(k),value(k,v));
+      for(const [k,v] of Object.entries(cfg)) add("Settings",label(k),value(k,v));
+      const RES={yes:"Works",no:"Not on this machine",refused:"Refused",silent:"No answer"};
+      for(const x of reads) add("Readings: "+x.group, x.label, (RES[x.result]||x.result)+(x.note?" — "+x.note:""));
+      const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
+      return rows.map(r=>r.map(q).join(",")).join("\r\n");
+    },
+    renderDashboard: r => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(r.model||"xTool")} — report</title><style>${ROOT}${CSS}</style><div class="db-wrap">${body(r)}</div></html>`,
+  };
+  if (typeof module!=="undefined") module.exports = api; else { root.DB = api; }
+})(typeof window!=="undefined"?window:this);
+
+$("dashcsv").onclick=async()=>{try{const rep=await(await api("report")).json();const c=DB.csv(rep);const a=el("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="xtool-"+String(rep.model||"machine").replace(/[^A-Za-z0-9]+/g,"-")+"-"+new Date().toISOString().slice(0,10)+".csv";a.click()}catch(e){alert("Could not build the CSV.")}};
+$("savehtml").onclick=async()=>{try{const rep=await(await api("report")).json();const html=DB.renderDashboard(rep);
+ const a=el("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="xtool-dashboard-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".html";a.click()}catch(e){alert("Could not build the dashboard.")}};
+
+document.head.insertAdjacentHTML("beforeend","<style>"+DB.css+"</style>");
+let tab="live",camTimer=null,fetching=false;
+const clock=s=>s==null?"\u2014":(s>=3600?Math.floor(s/3600)+":"+String(Math.floor(s/60)%60).padStart(2,"0"):Math.floor(s/60))+":"+String(s%60).padStart(2,"0");
+const PHASES={none:"No job running",ready:"Ready. Press the machine\u2019s button to start",framing:"Framing (outline only)",running:"Running",paused:"Paused",done:"Finished",failed:"Job failed",stopped:"Job cancelled",ended:"No longer running"};
+function renderLive(v){const j=v.job||{},on=v.phase==="on",live=j.phase==="running"||j.phase==="paused";
+ document.title=(on&&live&&j.percent!=null?j.percent+"% \u00b7 ":on&&j.phase==="done"?"Finished \u00b7 ":"")+"xTool Explorer";
+ if(j.popupProblem)$("popinfo").textContent=j.popupProblem;
+ $("liveoff").style.display=on?"none":"";$("live").style.display=on?"":"none";if(!on)return;
+ // Drawn separately, so the ticking clock never redraws the picture or its button.
+ put("livepic",[j.picture,j.pictureNote,j.details,j.phase,fetching],()=>{const fig=[];
+  if(j.picture){const i=el("img");i.src=j.picture;i.alt="Picture of the job";fig.push(i)}else fig.push(el("div","",fetching?"Getting the picture\u2026":j.pictureNote||(live?"The picture isn\u2019t fetched while the laser is running":"No job picture yet")));
+  const d=j.details||{},bits=[d.light==="uv"?"UV laser":d.light,d.created&&"made "+d.created].filter(Boolean);
+  fig.push(el("figcaption","",[j.picture&&(j.phase==="none"?"Last job":"This job"),...bits].filter(Boolean).join(" \u00b7 ")));
+  if(!j.picture&&!fetching){const b=el("button","chip","Get picture now");b.onclick=getPicture;fig.push(b)}return fig});
+ put("livenow",[j.phase,j.percent,j.elapsed,j.left,j.total,v.mode],()=>{const side=el("div");
+  const idle=j.phase==="none"&&v.mode;side.append(el("div","now",(idle?DB.mode(v.mode):PHASES[j.phase]||"")+(live&&j.percent!=null?" \u00b7 "+j.percent+"%":"")));
+  if(live&&j.percent!=null){const b=el("div","bar"+(j.phase==="paused"?" held":"")),i=el("i");b.setAttribute("role","progressbar");b.setAttribute("aria-valuenow",j.percent);b.setAttribute("aria-valuemin",0);b.setAttribute("aria-valuemax",100);b.setAttribute("aria-label","Job progress");i.style.width=j.percent+"%";b.append(i);side.append(b)}
+  const rows=[];if(live){rows.push(["Time spent",clock(j.elapsed)]);if(j.left!=null){rows.push(["Time left",j.left?clock(j.left):"Nearly done"]);if(j.left&&j.phase==="running")rows.push(["Should finish",new Date(Date.now()+j.left*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})])}}
+  else if(["done","failed","stopped","ended"].includes(j.phase)){if(j.elapsed)rows.push(["Took",clock(j.elapsed)]);if(j.endedAt)rows.push(["Ended at",new Date(j.endedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})])}
+  if(j.total)rows.push(["Studio\u2019s estimate",clock(j.total)]);
+  if(rows.length){const l=el("dl","times");l.style.marginTop="14px";rows.forEach(([k,x])=>{const c=el("div");c.append(el("dt","",k),el("dd","",x));l.append(c)});side.append(l)}
+  if(live&&j.total==null)side.append(el("p","","The time left isn\u2019t known until the job\u2019s details have been fetched. They come with the picture."));
+  return[side]})}
+async function getPicture(){const j=(view||{}).job||{};if(["running","paused","framing"].includes(j.phase)&&!confirm("The machine is busy with a job. Reading the picture sends no movement or laser commands, but it hasn\u2019t been tested during a job, and it makes the machine read the whole job file. Get it now?"))return;
+ fetching=true;renderLive(view);try{const r=await api("picture",{});if(!r.ok){const e=(await r.json()).error;if(!((view||{}).job||{}).pictureNote)$("msg").textContent=e}}catch(e){}fetching=false;renderLive(view)}
+$("poptest").onclick=async()=>{$("popinfo").textContent="Sending\u2026";try{const r=await api("popup",{});$("popinfo").textContent=r.ok?"Sent. If you didn\u2019t see it, look under \u201cNo Windows pop-ups\u201d in Help.":(await r.json()).error}catch(e){$("popinfo").textContent="Request failed"}};
+function stopLive(){$("camlive").checked=false;if(camTimer){clearTimeout(camTimer);camTimer=null;}}
+function scanAsUpdate(v){const sel=$("scanas");if(!sel)return;const names=v.machines||[];const sig=JSON.stringify(names);if(sel.dataset.sig!==sig){const cur=sel.value;sel.innerHTML="";sel.append(new Option("Auto",""));names.forEach(n=>sel.append(new Option(n,n)));sel.append(new Option("Try everything","__all__"));sel.dataset.sig=sig;sel.value=cur||"";}const a=sel.options[0];if(a)a.text="Auto"+(v.model?" (detected: "+v.model+")":"");}
+function setTab(t){tab=t;
+ $("livepane").style.display=t==="live"?"":"none";$("tabLive").className=t==="live"?"main":"";$("dashpane").style.display=t==="dash"?"":"none";$("campane").style.display=t==="cam"?"":"none";$("details").style.display=t==="details"?"":"none";$("helppane").style.display=t==="help"?"":"none";
+ $("tabDash").className=t==="dash"?"main":"";$("tabCam").className=t==="cam"?"main":"";$("tabDetails").className=t==="details"?"main":"";$("tabHelp").className=t==="help"?"main":"";
+ if(t!=="cam")stopLive();}
+$("tabDash").onclick=()=>setTab("dash");$("tabCam").onclick=()=>setTab("cam");$("tabDetails").onclick=()=>setTab("details");$("tabHelp").onclick=()=>setTab("help");$("tabLive").onclick=()=>setTab("live");setTab("live");
+async function shot(name){name=name||$("camname").value;try{const r=await(await api("camera",{name})).json();
+ if(r.image){$("cam").src=r.image;$("cam").style.display="";$("caminfo").textContent="Updated "+new Date().toLocaleTimeString();}
+ else{$("caminfo").textContent=r.error||"No photo";stopLive();}}catch(e){$("caminfo").textContent="Camera request failed";stopLive();}}
+$("camshot").onclick=()=>shot();$("camfire").onclick=()=>shot("fireRecord");
+async function pullgcode(which){$("gcinfo").textContent="Pulling\u2026";$("gcprev").textContent="";try{const r=await(await api("gcode",{which})).json();
+ if(r.gcode!=null){$("gcinfo").textContent=r.name+" \u2014 "+r.lines+" lines, "+r.bytes+" bytes";$("gcprev").textContent=r.gcode.split("\n").slice(0,80).join("\n");
+  const a=el("a");a.href=URL.createObjectURL(new Blob([r.gcode],{type:"text/plain"}));a.download=r.name;a.click();}
+ else{$("gcinfo").textContent=r.error||"No G-code";}}catch(e){$("gcinfo").textContent="Request failed";}}
+$("gcjob").onclick=()=>pullgcode("job");$("gcframe").onclick=()=>pullgcode("frame");
+$("logdl").onclick=async()=>{$("loginfo").textContent="Fetching\u2026";try{const r=await(await api("log",{})).json();
+ if(r.base64!=null){const bin=atob(r.base64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  const a=el("a");a.href=URL.createObjectURL(new Blob([arr]));a.download=r.name||"device-log";a.click();$("loginfo").textContent=r.name+" ("+r.bytes+" bytes)";}
+ else $("loginfo").textContent=r.error||"No log";}catch(e){$("loginfo").textContent="Request failed";}};
+async function screen(action){$("scrinfo").textContent="\u2026";try{const r=await(await api("display",{action})).json();$("scrinfo").textContent=r.ok?("Screen told to "+action):(r.error||"Failed");}catch(e){$("scrinfo").textContent="Request failed";}}
+$("scrwake").onclick=()=>screen("wake");$("scrsleep").onclick=()=>screen("sleep");
+$("autofocus").onclick=async()=>{if(!confirm("Run autofocus? The head will move while the machine measures the material and sets its focus. Keep clear and make sure the lid is closed."))return;$("afinfo").textContent="Focusing\u2026";try{const r=await api("autofocus",{});if(r.ok){$("afinfo").textContent="Autofocus started \u2014 the machine is measuring and will return to idle."}else{$("afinfo").textContent="";alert((await r.json()).error||"Autofocus failed")}}catch(e){$("afinfo").textContent=""}};
+$("gettok").onclick=async()=>{$("tokinfo").textContent="Reading\u2026";try{const r=await(await api("studio-tokens")).json();const t=r.tokens||[];$("tokinfo").textContent="";if(!t.length){$("tokout").innerHTML='<p style="color:var(--dim)">None found. Either xTool Studio hasn\u2019t paired this machine on this PC, or Studio is open \u2014 close it and try again.</p>';return;}$("tokout").replaceChildren(...t.map(tok=>{const d=el("div","item");const c=el("code","",tok);const b=el("button","chip","Copy");b.type="button";b.onclick=()=>{try{navigator.clipboard.writeText(tok)}catch(e){}b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)};d.append(c,document.createTextNode(" "),b);return d;}));}catch(e){$("tokinfo").textContent="Couldn\u2019t read tokens."}};
+$("afstop").onclick=async()=>{try{const r=await api("autofocus/stop",{});if(r.ok){$("afinfo").textContent="Stopped."}else{alert((await r.json()).error||"Couldn\u2019t stop")}}catch(e){}};
+$("camlive").onchange=()=>{if($("camlive").checked){const loop=async()=>{if(!$("camlive").checked)return;await shot();if($("camlive").checked)camTimer=setTimeout(loop,900);};loop();}else{stopLive();}};
+function putDash(v){const sig=JSON.stringify([v.phase,v.model,v.mode,v.scannedAt,v.history.length,v.tokens]);if(putDash._s===sig)return;putDash._s=sig;renderDash(v);}
+function renderDash(v){
+ if(v.phase!=="on"){$("dash").innerHTML='<p class="db-muted" style="padding:20px 2px">Connect to a machine, then Scan, to build the dashboard.</p>';return;}
+ if(!v.scannedAt){const p=el("p","db-muted","Connected to "+(v.model||"a machine")+". Press Scan to build the dashboard.");p.style.padding="20px 2px";$("dash").replaceChildren(p);return;}
+ // Every value in here goes through esc() first, so nothing the machine sends can become part of the page.
+ $("dash").innerHTML=DB.body(v,{showTokens:true});}
+tick();
+</script></html>

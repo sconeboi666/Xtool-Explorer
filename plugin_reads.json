@@ -1,0 +1,876 @@
+{
+ "DT001": {
+  "name": "Apparel Printer",
+  "deviceCode": "DT001",
+  "reads": [
+   {
+    "path": "/v1/log",
+    "label": "Export Log"
+   }
+  ]
+ },
+ "DT002": {
+  "name": "O1 omni printer",
+  "deviceCode": "DT002",
+  "reads": [
+   {
+    "path": "/v1/clean",
+    "label": "Clean Ink"
+   },
+   {
+    "path": "/v1/device/operate-log",
+    "label": "Operate Log"
+   },
+   {
+    "path": "/v1/parts/firmware/upgrade-progress",
+    "label": "Update Firm Ware Progress"
+   },
+   {
+    "path": "/v1/peripheral/maintenanceTank",
+    "label": "Maintenance Tank"
+   },
+   {
+    "path": "/v1/project/accessories/info",
+    "label": "Custom Accessories List"
+   },
+   {
+    "path": "/v1/project/accessories/laminator/heat-temp",
+    "label": "Laminator Heat Temp"
+   },
+   {
+    "path": "/v1/project/accessories/laminator/temperature-config",
+    "label": "Laminator Temp Config"
+   },
+   {
+    "path": "/v1/project/control/is-need-reset-y-axis",
+    "label": "Check Board Zero Detection"
+   },
+   {
+    "path": "/v1/project/device-extensions/config",
+    "label": "Device Extensions Config"
+   },
+   {
+    "path": "/v1/project/device/coordinate",
+    "label": "Axis Position"
+   },
+   {
+    "path": "/v1/project/device/fill-light",
+    "label": "Fill Light"
+   },
+   {
+    "path": "/v1/project/device/ink-stack",
+    "label": "Ink Stack State"
+   },
+   {
+    "path": "/v1/project/device/ink-tank",
+    "label": "Ink Tank"
+   },
+   {
+    "path": "/v1/project/device/maintenance-tank",
+    "label": "Maintenance Tank"
+   },
+   {
+    "path": "/v1/project/device/peripheral-status",
+    "label": "Peripheral Status"
+   },
+   {
+    "path": "/v1/project/device/printer-head-param",
+    "label": "Printer Head Info"
+   },
+   {
+    "path": "/v1/project/device/temp-humity",
+    "label": "Temp Humity"
+   },
+   {
+    "path": "/v1/project/sleep-wakeup",
+    "label": "Device Wakeup"
+   },
+   {
+    "path": "/v1/project/task/cache-info",
+    "label": "Task Cache Info"
+   },
+   {
+    "path": "/v1/project/task/ink-moist-usage-history",
+    "label": "Ink Moist Usage History"
+   },
+   {
+    "path": "/v1/project/task/list",
+    "label": "Device Tasks"
+   },
+   {
+    "path": "/v1/project/task/power-down-info",
+    "label": "Power Down Info"
+   }
+  ]
+ },
+ "DT003": {
+  "name": "Apparel Printer Plus",
+  "deviceCode": "DT003",
+  "reads": [
+   {
+    "path": "/v1/log",
+    "label": "Export Log"
+   }
+  ]
+ },
+ "F1": {
+  "name": "F1",
+  "deviceCode": "MF1",
+  "reads": [
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Running Status"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "F1Ultra": {
+  "name": "F1 Ultra",
+  "deviceCode": "GS002",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/laser-head/parameter",
+    "label": "Laser Ready"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Emergency Stop Status"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS003": {
+  "name": "F1 Ultra",
+  "deviceCode": "GS003",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS004-CLASS-4": {
+  "name": "F2 Ultra",
+  "deviceCode": "GS004-CLASS-4",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/laser-head/parameter",
+    "label": "Laser Ready"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Emergency Stop Status"
+   },
+   {
+    "path": "/v1/processing/batch",
+    "label": "Batch Mode"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS005": {
+  "name": "F1 Lite",
+  "deviceCode": "GS005",
+  "reads": [
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Running Status"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS006": {
+  "name": "F2",
+  "deviceCode": "GS006",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Running Status"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Blue Laser NTC"
+   },
+   {
+    "path": "/v1/processing/batch",
+    "label": "Batch Mode"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS007-CLASS-4": {
+  "name": "F2 Ultra (Single)",
+  "deviceCode": "GS007-CLASS-4",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/laser-head/parameter",
+    "label": "Laser Ready"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Emergency Stop Status"
+   },
+   {
+    "path": "/v1/processing/batch",
+    "label": "Batch Mode"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS008": {
+  "name": "Retail Marker",
+  "deviceCode": "GS008",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS009-CLASS-1": {
+  "name": "F2 Ultra UV",
+  "deviceCode": "GS009-CLASS-1",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/configs",
+    "label": "Ir Config"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/operate-log",
+    "label": "Operate Log"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/device/uv-laser",
+    "label": "Uv Ready"
+   },
+   {
+    "path": "/v1/ircut",
+    "label": "Ircut"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/laser-head/parameter",
+    "label": "Blue Laser NTC"
+   },
+   {
+    "path": "/v1/parts/firmware/upgrade-progress",
+    "label": "Update Firm Ware Progress"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Peripheral Parameter"
+   },
+   {
+    "path": "/v1/processing/worktime",
+    "label": "Processing Time"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "GS009-CLASS-4": {
+  "name": "F2 Ultra UV",
+  "deviceCode": "GS009-CLASS-4",
+  "reads": [
+   {
+    "path": "/v1/device/alarms",
+    "label": "Error"
+   },
+   {
+    "path": "/v1/device/configs",
+    "label": "Ir Config"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/operate-log",
+    "label": "Operate Log"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Device Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Info"
+   },
+   {
+    "path": "/v1/device/uv-laser",
+    "label": "Uv Ready"
+   },
+   {
+    "path": "/v1/ircut",
+    "label": "Ircut"
+   },
+   {
+    "path": "/v1/laser-head/focus/parameter",
+    "label": "Focus Info"
+   },
+   {
+    "path": "/v1/laser-head/parameter",
+    "label": "Blue Laser NTC"
+   },
+   {
+    "path": "/v1/motion_control/paramter",
+    "label": "Motion Delay Time Data"
+   },
+   {
+    "path": "/v1/parts/firmware/upgrade-progress",
+    "label": "Update Firm Ware Progress"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Peripheral Parameter"
+   },
+   {
+    "path": "/v1/processing/batch",
+    "label": "Batch Mode"
+   },
+   {
+    "path": "/v1/processing/worktime",
+    "label": "Processing Time"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   }
+  ]
+ },
+ "HJ003": {
+  "name": "MetalFab CNC Cutter",
+  "deviceCode": "HJ003",
+  "reads": [
+   {
+    "path": "/v1/camera/flash",
+    "label": "Global Cam Data"
+   },
+   {
+    "path": "/v1/camera/live",
+    "label": "Capture Live Image"
+   },
+   {
+    "path": "/v1/cnc/data",
+    "label": "Direct Start Process"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Running Status"
+   },
+   {
+    "path": "/v1/device/statistics",
+    "label": "Working Time"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Drawer Close"
+   },
+   {
+    "path": "/v1/processing/progress",
+    "label": "Processing"
+   },
+   {
+    "path": "/v1/processing/type",
+    "label": "Is Idle"
+   },
+   {
+    "path": "/v1/system",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/weld",
+    "label": "Weld Focus"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/interfaces",
+    "label": "Ip"
+   }
+  ]
+ },
+ "JS002": {
+  "name": "M2",
+  "deviceCode": "JS002",
+  "reads": [
+   {
+    "path": "/v1/camera/fire-record",
+    "label": "Flame Picture"
+   },
+   {
+    "path": "/v1/device/operate-log",
+    "label": "Operate Log"
+   },
+   {
+    "path": "/v1/parts/firmware/upgrade-progress",
+    "label": "Update Firm Ware Progress"
+   },
+   {
+    "path": "/v1/platform/device/config",
+    "label": "Cartridge Verify Enable"
+   },
+   {
+    "path": "/v1/project/error-tracking/data",
+    "label": "Error Tracking"
+   },
+   {
+    "path": "/v1/project/inkjet/cartridge",
+    "label": "Cartridge Record"
+   },
+   {
+    "path": "/v1/project/inkjet/cartridge/all",
+    "label": "Cartridge Records"
+   },
+   {
+    "path": "/v1/project/laser-head/get-temp",
+    "label": "Laser Head Tem"
+   },
+   {
+    "path": "/v1/project/laser-head/info",
+    "label": "Laser Head Info"
+   },
+   {
+    "path": "/v1/project/laser-head/shaper",
+    "label": "Laser Head Shaper"
+   },
+   {
+    "path": "/v1/project/ntc/temperature",
+    "label": "Ntc Temperature"
+   },
+   {
+    "path": "/v1/project/peripheral/lid",
+    "label": "Lid State"
+   },
+   {
+    "path": "/v1/project/peripheral/pallet",
+    "label": "Pallet State"
+   }
+  ]
+ },
+ "M1Ultra": {
+  "name": "M1 Ultra",
+  "deviceCode": "ZH009",
+  "reads": [
+   {
+    "path": "/v1/device/configs",
+    "label": "Task Id"
+   },
+   {
+    "path": "/v1/device/machineInfo",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/device/runtime-infos",
+    "label": "Status"
+   },
+   {
+    "path": "/v1/laser-head/parameter",
+    "label": "Value Z"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Head Position"
+   }
+  ]
+ },
+ "P2S": {
+  "name": "P2S",
+  "deviceCode": "ZY013",
+  "reads": [
+   {
+    "path": "/v1/config/get",
+    "label": "Configs"
+   },
+   {
+    "path": "/v1/device/runningStatus",
+    "label": "Running Status"
+   },
+   {
+    "path": "/v1/device/workingInfo",
+    "label": "Working Time"
+   },
+   {
+    "path": "/v1/file/content",
+    "label": "Global Calibration Data"
+   },
+   {
+    "path": "/v1/parts/firmware/upgrade-progress",
+    "label": "Update Firm Ware Progress"
+   },
+   {
+    "path": "/v1/peripheral/param",
+    "label": "Drawer Status"
+   },
+   {
+    "path": "/v1/processing/progress",
+    "label": "Processing"
+   },
+   {
+    "path": "/v1/processing/type",
+    "label": "Is Idle"
+   },
+   {
+    "path": "/v1/system/version_v2",
+    "label": "Version"
+   },
+   {
+    "path": "/v1/wifi/ap-list",
+    "label": "List Wifi"
+   },
+   {
+    "path": "/v1/wifi/interfaces",
+    "label": "Ip"
+   }
+  ]
+ },
+ "P3": {
+  "name": "P3",
+  "deviceCode": "ZY015",
+  "reads": [
+   {
+    "path": "/v1/camera/algorithm",
+    "label": "Hand Move Center Point"
+   },
+   {
+    "path": "/v1/device/configs",
+    "label": "Cartridge Verify Enable"
+   },
+   {
+    "path": "/v1/device/subHeadInfo",
+    "label": "Sub Head Info"
+   },
+   {
+    "path": "/v1/printhead/cartridge/record",
+    "label": "Cartridge Record"
+   },
+   {
+    "path": "/v1/printhead/cartridge/records",
+    "label": "Cartridge Records"
+   },
+   {
+    "path": "/v1/wifi/connected-ssid",
+    "label": "Ssid"
+   },
+   {
+    "path": "/v1/wifi/credentials",
+    "label": "Wifi Config"
+   }
+  ]
+ },
+ "X1": {
+  "name": "X1",
+  "deviceCode": "JS001",
+  "reads": [
+   {
+    "path": "/v1/camera/fire-record",
+    "label": "Flame Picture"
+   },
+   {
+    "path": "/v1/device/operate-log",
+    "label": "Operate Log"
+   },
+   {
+    "path": "/v1/parts/firmware/upgrade-progress",
+    "label": "Update Firm Ware Progress"
+   },
+   {
+    "path": "/v1/platform/camera/list",
+    "label": "Camera List"
+   },
+   {
+    "path": "/v1/project/feeder/info",
+    "label": "Feeder Info"
+   },
+   {
+    "path": "/v1/project/laser-head/info",
+    "label": "Laser Head Info"
+   },
+   {
+    "path": "/v1/project/motion/delay-param",
+    "label": "Delay Param"
+   },
+   {
+    "path": "/v1/project/motion/get-axis-lead-ratio",
+    "label": "Lead Ratio"
+   },
+   {
+    "path": "/v1/project/motion/input-shaper-time-window",
+    "label": "Input Shaper Time Window"
+   },
+   {
+    "path": "/v1/project/motion/power-cutoff",
+    "label": "Power Cutoff"
+   },
+   {
+    "path": "/v1/project/motion/request-galvo-para",
+    "label": "Galvo Para"
+   },
+   {
+    "path": "/v1/project/peripheral/feeder-status",
+    "label": "Feeder Sensor Status"
+   },
+   {
+    "path": "/v1/project/peripheral/fill-light",
+    "label": "Fill Light"
+   },
+   {
+    "path": "/v1/project/peripheral/lid",
+    "label": "Lid State"
+   },
+   {
+    "path": "/v1/project/peripheral/pallet",
+    "label": "Pallet State"
+   },
+   {
+    "path": "/v1/project/peripheral/uv-heated-status",
+    "label": "Uv Heated Status"
+   },
+   {
+    "path": "/v1/project/printhead/cartridge/record",
+    "label": "Cartridge Record"
+   }
+  ]
+ }
+}
